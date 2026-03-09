@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #06060f;
+  --deep: #0d0d1f;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --gold-glow: rgba(201, 168, 76, 0.3);
+  --jade: #4a8c6f;
+  --crimson: #8c2a2a;
+  --text: #e8e0d0;
+  --muted: rgba(232, 224, 208, 0.55);
+  --border: rgba(201, 168, 76, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(201, 168, 76, 0.25); border-radius: 3px; }
+
+/* Animations */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slowRotate {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.15); }
+}
+@keyframes pulse-gold {
+  0%, 100% { text-shadow: 0 0 20px var(--gold-glow); }
+  50%       { text-shadow: 0 0 40px var(--gold-glow), 0 0 80px rgba(201, 168, 76, 0.15); }
+}
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%            { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-down  { animation: fadeDown 0.9s ease both; }
+.animate-fade-up    { animation: fadeUp 0.7s ease both; }
+.animate-slow-rotate { animation: slowRotate 120s linear infinite; }
+.animate-pulse-gold { animation: pulse-gold 3s ease-in-out infinite; }
+.animate-spin-ring  { animation: spin 1.2s linear infinite; }
+.animate-pulse-scale { animation: pulse-scale 2s ease-in-out infinite; }
+
+/* Delay utilities */
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.28s; }
+.delay-3 { animation-delay: 0.41s; }
+.delay-4 { animation-delay: 0.54s; }
+.delay-5 { animation-delay: 0.67s; }
+.delay-6 { animation-delay: 0.80s; }
+
+/* Gauge bar fill transition */
+.gauge-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Shimmer button */
+.btn-shimmer {
+  background: linear-gradient(135deg, #8a6a20, #c9a84c, #8a6a20);
+  background-size: 200% 200%;
+  animation: shimmer 3s ease infinite;
+}
+
+/* Fortune card hover */
+.fortune-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.fortune-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 20px var(--gold-glow);
+}
+
+/* Select appearance */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+}
+select option {
+  background: #1a1a2e;
+  color: var(--text);
+}
+
+/* Radio checked style */
+.radio-card:has(input:checked) {
+  border-color: var(--gold) !important;
+  background: rgba(201, 168, 76, 0.1) !important;
+  color: var(--gold-light) !important;
+}
