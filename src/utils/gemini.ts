@@ -1,9 +1,13 @@
 import type { UserData, SajuResult } from '../types'
 
 export async function callGemini(apiKey: string, user: UserData): Promise<SajuResult> {
+  const currentYear = new Date().getFullYear()
+
   const prompt = `당신은 30년 이상 경력의 한국 사주팔자(四柱八字) 전문가입니다.
 다음 사람의 사주를 깊이 있게 분석하고, 반드시 아래 JSON 형식으로만 응답하세요.
 JSON 외의 텍스트, 설명, 마크다운 코드블록 등은 절대 포함하지 마세요.
+
+※ 현재 연도는 ${currentYear}년입니다. 운세 분석은 반드시 ${currentYear}년을 기준으로 작성하세요.
 
 [입력 정보]
 - 이름: ${user.name}
@@ -12,6 +16,7 @@ JSON 외의 텍스트, 설명, 마크다운 코드블록 등은 절대 포함하
 - 생일: ${user.day}
 - 생시: ${user.hour}
 - 성별: ${user.gender}
+- 분석 기준 연도: ${currentYear}년
 
 [응답 JSON 형식]
 {
@@ -49,7 +54,7 @@ JSON 외의 텍스트, 설명, 마크다운 코드블록 등은 절대 포함하
   }
 
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
