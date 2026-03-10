@@ -1,37 +1,39 @@
 # 사주팔자 — 천명을 읽다 ☯
 
-Gemini AI를 활용한 한국식 사주팔자 운세 풀이 웹앱입니다.
+Gemini AI + Supabase를 활용한 한국식 사주팔자 운세 풀이 웹앱입니다.
 
 ## 기능
-
-- 🔑 Gemini API 키 입력 (저장 없음, 보안 유지)
-- 📅 생년월일시 + 성별 입력
-- 🌟 6가지 운세 상세 분석
-  - 총운 / 재산운 / 연애운 / 사업운 / 건강운 / 직업운
-- ✨ 이달의 핵심 조언 3가지
-- 🎨 동양 신비주의 다크 UI + 별 배경 애니메이션
+- 🔑 Gemini API 키로 사주 분석
+- 🔐 회원가입 / 로그인 (Supabase Auth)
+- 📜 사주 결과 자동 저장 (히스토리)
+- ⭐ 즐겨찾기 / 북마크
+- 📊 방문자 통계
 
 ## 시작하기
 
+### 1. Supabase 설정
+1. [supabase.com](https://supabase.com) 에서 프로젝트 생성 (무료)
+2. `supabase-schema.sql` 파일을 **SQL Editor**에서 실행
+3. Project Settings > API 에서 URL과 anon key 복사
+
+### 2. 환경변수 설정
+```bash
+cp .env.example .env
+```
+`.env` 파일에 Supabase 정보 입력:
+```
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+### 3. 실행
 ```bash
 npm install
 npm run dev
 ```
 
-## 빌드
-
-```bash
-npm run build
-npm run preview
-```
-
-## API 키 발급
-
-[Google AI Studio](https://aistudio.google.com/app/apikey)에서 무료 Gemini API 키를 발급받으세요.
-
 ## 기술 스택
-
 - React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- Google Gemini API (gemini-1.5-flash)
+- Vite + Tailwind CSS
+- Supabase (Auth + PostgreSQL)
+- Google Gemini API
